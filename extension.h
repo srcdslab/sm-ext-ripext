@@ -25,7 +25,12 @@
 #include <string>
 #include <curl/curl.h>
 #include <jansson.h>
+// SourceMod 1.13 renamed sm_stringhashmap.h to sm_hashmap.h (same StringHashMap<T>).
+#if __has_include(<sm_hashmap.h>)
 #include <sm_hashmap.h>
+#else
+#include <sm_stringhashmap.h>
+#endif
 #include <stdlib.h>
 #include <string.h>
 #include <uv.h>
